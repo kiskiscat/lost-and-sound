@@ -1,5 +1,6 @@
 {
   "singleQuote": true,
   "trailingComma": "all",
-  "printWidth": 95
+  "printWidth": 95,
+  "htmlWhitespaceSensitivity": "ignore"
 }
