@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-api/
+playwright-report/
+test-results/
+.env
+*.db
+*.db-*

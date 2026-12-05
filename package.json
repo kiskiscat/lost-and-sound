@@ -1,0 +1,42 @@
+{
+  "name": "lost-and-sound",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm db:setup && pnpm build:api && concurrently -k \"node dist-api/server/main.js\" \"vite\"",
+    "build": "pnpm typecheck && vite build && pnpm build:api",
+    "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:setup": "node --env-file=.env scripts/ensure-database.mjs && prisma generate && prisma migrate deploy",
+    "build:api": "tsc -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@prisma/client": "6.19.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "vitest": "^3.2.4",
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.46.0",
+    "prettier": "^3.6.2",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "jsdom": "^26.1.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vue-tsc": "^3.1.0",
+    "eslint-plugin-vue": "^10.5.0",
+    "vue-eslint-parser": "^10.2.0",
+    "@testing-library/vue": "^8.1.0",
+    "prisma": "6.19.3",
+    "concurrently": "^9.2.0"
+  }
+}
