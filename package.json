@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "db:setup": "node --env-file=.env scripts/ensure-database.mjs && prisma generate && prisma migrate deploy",
-    "build:api": "tsc -p tsconfig.server.json"
+    "build:api": "tsc -p tsconfig.server.json",
+    "db:generate": "drizzle-kit generate",
+    "build:site": "pnpm build && node scripts/build-site.mjs"
   },
   "dependencies": {
     "vue": "^3.5.0",
@@ -36,6 +38,9 @@
     "eslint-plugin-vue": "^10.5.0",
     "vue-eslint-parser": "^10.2.0",
     "@testing-library/vue": "^8.1.0",
-    "prisma": "6.19.3"
+    "prisma": "6.19.3",
+    "drizzle-kit": "0.31.10",
+    "drizzle-orm": "0.45.2",
+    "@cloudflare/workers-types": "4.20260515.1"
   }
 }

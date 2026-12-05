@@ -1,9 +1,16 @@
 import type { RoomView } from '../shared/types';
 import { roomId, roomLink, request, message } from './client';
-import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { onMounted, onBeforeUnmount, ref, computed } from 'vue';
 export function useRoom() {
   const view = ref<RoomView | null>(null);
-  const error = ref('');
+  const actionError = ref('');
+  const readError = ref('');
+  const error = computed({
+    get: () => actionError.value || readError.value,
+    set: (value: string) => {
+      actionError.value = value;
+    },
+  });
   const busy = ref(false);
   let timer: ReturnType<typeof setTimeout>;
   let alive = true;
@@ -13,9 +20,12 @@ export function useRoom() {
     const version = ++revision;
     try {
       const next = await request<RoomView>('/' + encodeURIComponent(roomId));
-      if (alive && version === revision) view.value = next;
+      if (alive && version === revision) {
+        view.value = next;
+        readError.value = '';
+      }
     } catch (e) {
-      if (alive && version === revision) error.value = message(e);
+      if (alive && version === revision) readError.value = message(e);
     }
   }
   async function poll() {

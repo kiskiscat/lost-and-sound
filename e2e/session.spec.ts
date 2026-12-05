@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test("Reveal the room map after one guess", async ({ page }) => {
+test('Reveal the room map after one guess', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Lost & Sound', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Draw a recording', exact: true }).click();
