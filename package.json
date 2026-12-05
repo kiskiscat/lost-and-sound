@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm db:setup && pnpm build:api && concurrently -k \"node dist-api/server/main.js\" \"vite\"",
+    "dev": "pnpm db:setup && pnpm build:api && node --env-file=.env scripts/dev.mjs",
     "build": "pnpm typecheck && vite build && pnpm build:api",
     "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "lint": "eslint .",
@@ -36,7 +36,6 @@
     "eslint-plugin-vue": "^10.5.0",
     "vue-eslint-parser": "^10.2.0",
     "@testing-library/vue": "^8.1.0",
-    "prisma": "6.19.3",
-    "concurrently": "^9.2.0"
+    "prisma": "6.19.3"
   }
 }

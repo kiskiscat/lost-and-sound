@@ -5,10 +5,12 @@ import { AppController } from './controller';
 import { Database } from './database';
 @Module({ controllers: [AppController], providers: [Database] })
 class AppModule {}
-async function main() {
+export async function startApi() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api');
   app.enableShutdownHooks();
   await app.listen(4324, '127.0.0.1');
+  return app;
 }
-void main();
+
+if (require.main === module) void startApi();
